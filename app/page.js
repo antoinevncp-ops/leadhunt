@@ -1,12 +1,10 @@
 'use client'
 import { useState } from 'react'
-
 export default function Home() {
   const [query, setQuery] = useState('')
   const [ville, setVille] = useState('')
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
-
   const rechercher = async () => {
     if (!query) return
     setLoading(true)
@@ -17,7 +15,6 @@ export default function Home() {
     setResults(data.places || [])
     setLoading(false)
   }
-
   return (
     <main className="min-h-screen bg-gray-950 text-white p-8">
       <div className="max-w-4xl mx-auto">
@@ -36,8 +33,12 @@ export default function Home() {
                 {place.rating && <span className="bg-yellow-500 text-black px-2 py-1 rounded text-sm font-bold">{place.rating}</span>}
               </div>
               <p className="text-gray-400 text-sm mb-2">{place.formattedAddress}</p>
-              {place.nationalPhoneNumber && <span className="text-blue-400 text-sm mr-4">{place.nationalPhoneNumber}</span>}
-              {place.websiteUri && <a href={place.websiteUri} target="_blank" rel="noreferrer" className="text-green-400 text-sm">Site web</a>}
+              <div className="flex flex-wrap gap-3 text-sm">
+                {place.nationalPhoneNumber && <span className="text-blue-400">{place.nationalPhoneNumber}</span>}
+                {place.websiteUri && <a href={place.websiteUri} target="_blank" rel="noreferrer" className="text-green-400">Site web</a>}
+                {place.siren && <span className="text-gray-400">SIREN: {place.siren}</span>}
+                {place.dirigeant && <span className="text-purple-400">Dir: {place.dirigeant}</span>}
+              </div>
             </div>
           ))}
         </div>
